@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OXXO+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">OXXO<span>+</span></div>
+        <p>Una app, cero complicaciones</p>
+    </header>
+
+    <nav>
+        <button onclick="mostrar('inicio')">🏠 Inicio</button>
+        <button onclick="mostrar('comprar')">🛒 Comprar</button>
+        <button onclick="mostrar('dinero')">💳 Dinero</button>
+        <button onclick="mostrar('promociones')">🎁 Promociones</button>
+        <button onclick="mostrar('pedidos')">📦 Mis pedidos</button>
+        <button onclick="mostrar('privacidad')">🔒 Privacidad</button>
+    </nav>
+
+    <main>
+
+        <section id="inicio" class="pantalla activa">
+            <h1>¡Hola, Rebecca! 👋</h1>
+            <p>¿Qué necesitas hoy?</p>
+
+            <div class="banner">
+                <h1>2x1</h1>
+                <h2>En tu bebida favorita</h2>
+                <p>Disfruta tu promoción de bienvenida.</p>
+                <button onclick="mostrar('promociones')">
+                    Ver promoción
+                </button>
+            </div>
+
+            <h2>Servicios para ti</h2>
+
+            <div class="servicios">
+                <button onclick="mostrar('comprar')">🛒 Comprar</button>
+                <button onclick="mostrar('dinero')">💰 Dinero</button>
+                <button onclick="operacion('Pago de servicios')">💡 Pagar</button>
+                <button onclick="operacion('Recarga telefónica')">📱 Recargar</button>
+                <button onclick="mostrar('promociones')">🎁 Promociones</button>
+                <button onclick="mostrar('pedidos')">📦 Pedidos</button>
+            </div>
+        </section>
+
+        <section id="comprar" class="pantalla">
+            <h1>Compra tus productos favoritos</h1>
+
+            <div class="productos">
+
+                <article class="producto">
+                    <img src="img/coca.jpg" alt="Coca-Cola">
+                    <h3>Coca-Cola</h3>
+                    <p>$22.00</p>
+                    <button onclick="agregar('Coca-Cola',22)">Agregar</button>
+                </article>
+
+                <article class="producto">
+                    <img src="img/sabritas.jpg" alt="Sabritas">
+                    <h3>Sabritas</h3>
+                    <p>$20.00</p>
+                    <button onclick="agregar('Sabritas',20)">Agregar</button>
+                </article>
+
+                <article class="producto">
+                    <img src="img/cafe.jpg" alt="Café Andatti">
+                    <h3>Café Andatti</h3>
+                    <p>$29.00</p>
+                    <button onclick="agregar('Café Andatti',29)">Agregar</button>
+                </article>
+
+                <article class="producto">
+                    <img src="img/sandwich.jpg" alt="Sándwich">
+                    <h3>Sándwich</h3>
+                    <p>$45.00</p>
+                    <button onclick="agregar('Sándwich',45)">Agregar</button>
+                </article>
+
+<article class="producto">
+    <img src="img/gansito.jpg" alt="Gansito">
+    <h3>Gansito</h3>
+    <p>$25.00</p>
+    <button onclick="agregar('Gansito',25)">Agregar</button>
+</article>
+
+<article class="producto">
+    <img src="img/doritos.jpg" alt="Doritos">
+    <h3>Doritos Nacho</h3>
+    <p>$23.00</p>
+    <button onclick="agregar('Doritos Nacho',23)">Agregar</button>
+</article>
+
+<article class="producto">
+    <img src="img/agua.jpg" alt="Agua Ciel">
+    <h3>Agua Ciel</h3>
+    <p>$16.00</p>
+    <button onclick="agregar('Agua Ciel',16)">Agregar</button>
+</article>
+
+<article class="producto">
+    <img src="img/redbull.jpg" alt="Red Bull">
+    <h3>Red Bull</h3>
+    <p>$48.00</p>
+    <button onclick="agregar('Red Bull',48)">Agregar</button>
+</article>
+
+<article class="producto">
+    <img src="img/oreo.jpg" alt="Galletas Oreo">
+    <h3>Galletas Oreo</h3>
+    <p>$24.00</p>
+    <button onclick="agregar('Galletas Oreo',24)">Agregar</button>
+</article>
+
+            </div>
+
+            <div class="tarjeta">
+                <h2>Tu carrito</h2>
+                <ul id="carrito"></ul>
+                <h3>Total: $<span id="total">0</span></h3>
+                <button onclick="comprar()">Recoger en OXXO</button>
+            </div>
+        </section>
+
+        <section id="dinero" class="pantalla">
+            <h1>Tu dinero</h1>
+
+            <div class="saldo">
+                <p>Saldo disponible</p>
+                <h1>$<span id="saldo">850.00</span> MXN</h1>
+            </div>
+
+            <div class="servicios">
+                <button onclick="operacion('Transferencia')">Enviar dinero</button>
+                <button onclick="operacion('Depósito')">Agregar dinero</button>
+                <button onclick="operacion('Pago de luz')">Pagar luz</button>
+                <button onclick="operacion('Pago de agua')">Pagar agua</button>
+                <button onclick="operacion('Recarga Telcel')">Recarga Telcel</button>
+                <button onclick="operacion('Retiro')">Retirar efectivo</button>
+            </div>
+
+            <p>🔒 Operaciones simuladas. No ingreses datos bancarios reales.</p>
+        </section>
+
+        <section id="promociones" class="pantalla">
+            <h1>Promociones y recompensas</h1>
+
+            <div class="nivel">
+                <h2>🏆 Nivel Oro</h2>
+                <p>Tienes <span id="puntos">350</span> puntos</p>
+                <progress value="350" max="500"></progress>
+                <p>Meta: 500 puntos</p>
+            </div>
+
+            <div class="tarjeta">
+                <h2>2x1 en bebidas</h2>
+                <button onclick="activar(this)">Activar cupón</button>
+            </div>
+
+            <div class="tarjeta">
+                <h2>$10 de descuento en snacks</h2>
+                <button onclick="activar(this)">Activar cupón</button>
+            </div>
+
+            <div class="tarjeta">
+                <h2>Doble de puntos en tu compra</h2>
+                <button onclick="activar(this)">Activar cupón</button>
+            </div>
+        </section>
+
+        <section id="pedidos" class="pantalla">
+            <h1>Mis pedidos</h1>
+            <div id="historial" class="tarjeta">
+                Aún no tienes pedidos.
+            </div>
+        </section>
+
+        <section id="privacidad" class="pantalla">
+            <h1>Tu privacidad importa</h1>
+
+            <div class="tarjeta">
+                <h2>Protección de datos</h2>
+                <p>Solo solicitamos información necesaria para ofrecer nuestros servicios.</p>
+                <p>No recopilamos contactos, información biométrica ni datos sensibles innecesarios.</p>
+
+                <h3>Personaliza tus permisos</h3>
+
+                <label>
+                    <input type="checkbox" id="permiso1">
+                    Recibir promociones personalizadas
+                </label>
+
+                <label>
+                    <input type="checkbox" id="permiso2">
+                    Recibir notificaciones comerciales
+                </label>
+
+                <button onclick="guardarPrivacidad()">Guardar preferencias</button>
+                <button onclick="eliminarDatos()">Restablecer mis datos</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <strong>OXXO+</strong>
+        <p>Todo lo que necesitas, en un solo lugar.</p>
+        <small>Prototipo académico EBC · No oficial</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+   

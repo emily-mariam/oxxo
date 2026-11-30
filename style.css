@@ -1,0 +1,388 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f5f5;
+    color: #252525;
+}
+
+header {
+    background: #df0024;
+    color: white;
+    padding: 22px;
+    text-align: center;
+    border-bottom: 7px solid #ffcf00;
+}
+
+.logo {
+    font-size: 45px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #ffcf00;
+}
+
+header p {
+    margin: 5px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background: white;
+    box-shadow: 0 3px 12px #00000012;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav button {
+    background: white;
+    color: #df0024;
+    border: 1px solid #eeeeee;
+}
+
+button {
+    border: none;
+    background: #df0024;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: #b8001c;
+    color: white;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+    min-height: 70vh;
+}
+
+.pantalla {
+    display: none;
+}
+
+.pantalla.activa {
+    display: block;
+    animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.banner {
+    background: linear-gradient(120deg, #ffcf00, #ffed91);
+    border-radius: 25px;
+    padding: 40px;
+    margin: 25px 0;
+    color: #b8001c;
+}
+
+.banner h1 {
+    font-size: 75px;
+    margin: 0;
+}
+
+.banner h2 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.servicios button {
+    background: white;
+    color: #df0024;
+    padding: 25px 12px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.servicios button:hover {
+    background: #ffcf00;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 20px;
+}
+
+.producto {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.producto img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+}
+
+.producto p {
+    color: #df0024;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.tarjeta {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.saldo {
+    background: linear-gradient(130deg, #df0024, #8c0016);
+    color: white;
+    padding: 35px;
+    border-radius: 25px;
+}
+
+.saldo h1 {
+    font-size: 36px;
+}
+
+.nivel {
+    background: linear-gradient(120deg, #ffcf00, #fff0b5);
+    padding: 25px;
+    border-radius: 20px;
+}
+
+progress {
+    width: 100%;
+    height: 20px;
+    accent-color: #df0024;
+}
+
+label {
+    display: block;
+    padding: 12px 0;
+}
+
+footer {
+    background: #df0024;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-top: 6px solid #ffcf00;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 15px;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .banner {
+        padding: 25px;
+    }
+
+    .productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Notificaciones modernas */
+
+.notificacion {
+    position: fixed;
+    bottom: 30px;
+    right: 25px;
+    background: #222;
+    color: white;
+    padding: 18px 25px;
+    border-radius: 15px;
+    border-left: 6px solid #ffcf00;
+    box-shadow: 0 5px 25px #00000030;
+    z-index: 9999;
+    animation: entrada 0.3s ease;
+    max-width: calc(100% - 50px);
+}
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Nuevo diseño del catálogo */
+
+.productos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.producto {
+    transition: transform 0.2s;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+}
+
+.producto img {
+    height: 190px;
+    object-fit: contain;
+}
+
+.producto button {
+    width: 100%;
+}
+
+/* Carrito de compras */
+
+#carrito {
+    list-style: none;
+    padding: 0;
+}
+
+.fila-carrito {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.eliminar {
+    background: #f5f5f5;
+    color: #df0024;
+    padding: 8px 12px;
+}
+
+/* Historial de pedidos */
+
+.pedido {
+    background: white;
+    border: 1px solid #eee;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+}
+
+.pedido-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.estado {
+    background: #fff3c4;
+    color: #795500;
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.estado.listo {
+    background: #d9f5df;
+    color: #16732b;
+}
+
+.estado.entregado {
+    background: #eeeeee;
+    color: #333;
+}
+
+.pedido-total {
+    color: #df0024;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.seguimiento {
+    display: flex;
+    justify-content: space-between;
+    background: #f8f8f8;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 12px;
+    gap: 8px;
+    text-align: center;
+}
+
+.paso {
+    color: #999;
+    font-size: 13px;
+}
+
+.paso.completo {
+    color: #16823b;
+    font-weight: bold;
+}
+
+.vacio {
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.vacio span {
+    font-size: 60px;
+}
+
+.vacio p {
+    color: #777;
+}
+
+button:disabled {
+    opacity: 0.7;
+    cursor: default;
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    .productos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .producto {
+        padding: 12px;
+    }
+
+    .producto img {
+        height: 120px;
+    }
+}
